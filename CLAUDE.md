@@ -23,6 +23,8 @@ Java 17 minimum. CI tests against 17, 21, and 25.
 
 **JAXB Code Generation:** Each UBL version module (ph-ubl20 through ph-ubl24) contains XSD schemas in `src/main/resources/external/schemas/` and JAXB binding files in `src/main/jaxb/`. The `jaxb-maven-plugin` generates Java classes into `target/generated-sources/` during the build — these are NOT committed. The `ph-jaxb-plugin` adds equals, hashCode, clone, toString, JSpecify annotations, and serialization support to generated classes.
 
+**Shared XSDs come from ph-xsds:** Since v6.6.2 the XSD copies of `ph-ubl21` to `ph-ubl25` deviate from the OASIS distribution: the CCTS core component type module, XMLDSig and XAdES schemas are removed, and the `xsd:import`s of their namespaces have no `schemaLocation`. They are taken from the `ph-xsds-ccts-cct-schemamodule`, `ph-xsds-xmldsig`, `ph-xsds-xades132` and `ph-xsds-xades141` artefacts: for JAXB via `src/main/jaxb/catalog.txt` and the episodes in the module POM, for validation via the marshallers' `BASE_XSDS` (`getAllBaseXSDs ()`). A tool that compiles the XSD files of this repository directly must be given those ph-xsds schemas as well. Do not add the removed files back.
+
 **Marshaller pattern:** Each version module exposes a unified marshaller class (e.g. `UBL21Marshaller`) extending `GenericJAXBMarshaller<T>` from ph-jaxb. These provide `read()`, `write()`, `validate()`, and `getAsDocument()` for all document types in that version.
 
 **Document type enums:** Each version has an `EUBL2xDocumentType` enum listing all supported document types (Invoice, CreditNote, Order, etc.) with metadata for schema location and root element.
