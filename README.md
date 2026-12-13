@@ -332,6 +332,10 @@ For further information on the Universal Business Language can be found on the f
 
 # News and noteworthy
 
+v10.3.1 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the new class `CUblVersion` (in `ph-ubl-api`) with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-ubl-version.properties`
+
 v10.3.0 - 2026-11-14
 * Updated to ph-commons 12.7.1 and ph-xsds 4.1.2, importing their new BOMs `ph-commons-bom` and `ph-xsds-bom`
 * New submodule `ph-ubl-hr` for the extension of the Croatian e-Invoice (CIUS-HR / EXT-HR) - see [#70](https://github.com/phax/ph-ubl/issues/70)

@@ -19,6 +19,8 @@ mvn process-sources                        # Generate JAXB sources only
 
 Java 17 minimum. CI tests against 17, 21, and 25.
 
+The library version is available at runtime via `com.helger.ubl.api.CUblVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via `BuildVersionInfo.readFromClassPath` (ph-commons) from `ph-ubl-api/src/main/resources/ph-ubl-version.properties`. That file is filtered by Maven, so `ph-ubl-api/pom.xml` filters `*.properties` resources only.
+
 ## Architecture
 
 **JAXB Code Generation:** Each UBL version module (ph-ubl20 through ph-ubl24) contains XSD schemas in `src/main/resources/external/schemas/` and JAXB binding files in `src/main/jaxb/`. The `jaxb-maven-plugin` generates Java classes into `target/generated-sources/` during the build — these are NOT committed. The `ph-jaxb-plugin` adds equals, hashCode, clone, toString, JSpecify annotations, and serialization support to generated classes.
